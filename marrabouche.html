@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marrabouche — L'Art du Fait Main</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Cinzel:wght@400;600;700&family=Lato:wght@300;400;700&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F6F0E2;--gold:#C8963E;--gold-light:#E8B96A;--gold-pale:#F2DBA8;
+  --brown-dark:#3D1F0A;--brown:#6B3A1F;--brown-mid:#8B5A2B;--beige:#EDE3CE;
+  --text:#2C1506;--white:#FFFDF7;--shadow:rgba(61,31,10,0.13);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--text);font-family:'Lato',sans-serif;overflow-x:hidden;}
+
+/* ── LANG BAR ── */
+.lang-bar{position:fixed;top:0;left:0;right:0;z-index:200;background:var(--brown-dark);height:30px;display:flex;align-items:center;justify-content:flex-end;padding:0 48px;gap:4px;}
+.lang-btn{background:none;border:none;cursor:pointer;font-family:'Cinzel',serif;font-size:0.58rem;letter-spacing:0.15em;color:rgba(245,239,224,0.45);text-transform:uppercase;padding:4px 10px;transition:color 0.2s;}
+.lang-btn.active,.lang-btn:hover{color:var(--gold-light);}
+.lang-sep{color:rgba(200,150,62,0.25);font-size:0.6rem;}
+
+/* ── NAV ── */
+nav{position:fixed;top:30px;width:100%;z-index:100;background:rgba(246,240,226,0.97);border-bottom:1px solid rgba(200,150,62,0.18);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:64px;transition:box-shadow 0.3s;}
+nav.scrolled{box-shadow:0 4px 28px var(--shadow);}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:600;color:var(--brown-dark);text-decoration:none;font-style:italic;}
+.nav-links{display:flex;gap:26px;list-style:none;}
+.nav-links a{font-family:'Cinzel',serif;font-size:0.6rem;letter-spacing:0.15em;color:var(--brown);text-decoration:none;text-transform:uppercase;transition:color 0.2s;padding-bottom:2px;border-bottom:1px solid transparent;}
+.nav-links a:hover{color:var(--gold);border-bottom-color:var(--gold);}
+.nav-cta{background:var(--brown-dark)!important;color:var(--cream)!important;padding:8px 20px!important;border:none!important;}
+.nav-cta:hover{background:var(--brown)!important;}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 24px 80px;position:relative;overflow:hidden;background:var(--cream);}
+
+/* Moroccan geometric background */
+.hero-bg{position:absolute;inset:0;opacity:0.045;background-image:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30Z' fill='none' stroke='%23C8963E' stroke-width='0.8'/%3E%3Cpath d='M30 10 L50 30 L30 50 L10 30Z' fill='none' stroke='%23C8963E' stroke-width='0.5'/%3E%3Ccircle cx='30' cy='30' r='4' fill='none' stroke='%23C8963E' stroke-width='0.5'/%3E%3C/svg%3E");
+  pointer-events:none;}
+
+/* Big decorative arch */
+.hero-arch-deco{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);width:700px;height:380px;border:1.5px solid rgba(200,150,62,0.14);border-bottom:none;border-radius:350px 350px 0 0;pointer-events:none;}
+.hero-arch-deco2{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);width:580px;height:310px;border:1px solid rgba(200,150,62,0.09);border-bottom:none;border-radius:290px 290px 0 0;pointer-events:none;}
+
+/* Floating ornaments */
+.orb{position:absolute;border-radius:50%;pointer-events:none;}
+.orb1{width:320px;height:320px;top:-80px;right:-80px;background:radial-gradient(circle,rgba(200,150,62,0.07),transparent 70%);}
+.orb2{width:260px;height:260px;bottom:60px;left:-60px;background:radial-gradient(circle,rgba(200,150,62,0.06),transparent 70%);}
+
+.hero-badge{font-family:'Cinzel',serif;font-size:0.6rem;letter-spacing:0.26em;color:var(--gold);text-transform:uppercase;margin-bottom:22px;opacity:0;animation:fadeUp .8s .2s forwards;}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(4.5rem,11vw,9rem);font-weight:300;line-height:.92;color:var(--brown-dark);opacity:0;animation:fadeUp .9s .4s forwards;}
+.hero h1 em{font-style:italic;color:var(--gold);}
+.hero-sub{font-family:'Cinzel',serif;font-size:0.68rem;letter-spacing:0.34em;color:var(--brown-mid);text-transform:uppercase;margin-top:14px;opacity:0;animation:fadeUp .9s .6s forwards;}
+.divider{display:flex;align-items:center;gap:14px;margin:30px auto;width:220px;opacity:0;animation:fadeUp .8s .8s forwards;}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--gold);opacity:.4;}
+.divider i{width:7px;height:7px;background:var(--gold);transform:rotate(45deg);display:block;}
+.hero-desc{font-size:1.04rem;font-weight:300;color:var(--brown);max-width:490px;line-height:1.88;opacity:0;animation:fadeUp .9s 1s forwards;}
+.hero-cta{display:flex;gap:14px;margin-top:40px;flex-wrap:wrap;justify-content:center;opacity:0;animation:fadeUp .9s 1.2s forwards;}
+
+/* Babouche CSS illustration in hero */
+.hero-illustration{opacity:0;animation:fadeUp 1s 1.5s forwards;margin:36px auto 0;position:relative;width:260px;height:120px;}
+.babouche-svg{filter:drop-shadow(0 12px 28px rgba(61,31,10,0.18));}
+
+.scroll-hint{position:absolute;bottom:28px;display:flex;flex-direction:column;align-items:center;gap:8px;font-family:'Cinzel',serif;font-size:0.55rem;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;opacity:0;animation:fadeUp 1s 2.2s forwards;}
+.scroll-line{width:1px;height:36px;background:linear-gradient(to bottom,var(--gold),transparent);animation:pulse 2s 2.5s infinite;}
+
+/* ── BUTTONS ── */
+.btn-gold{background:var(--gold);color:var(--brown-dark);font-family:'Cinzel',serif;font-size:0.67rem;letter-spacing:.18em;text-transform:uppercase;padding:15px 36px;border:none;cursor:pointer;text-decoration:none;display:inline-block;transition:all .25s;font-weight:600;}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 8px 24px rgba(200,150,62,.35);}
+.btn-dark{background:var(--brown-dark);color:var(--cream);font-family:'Cinzel',serif;font-size:0.67rem;letter-spacing:.18em;text-transform:uppercase;padding:15px 36px;border:none;cursor:pointer;text-decoration:none;display:inline-block;transition:all .25s;}
+.btn-dark:hover{background:var(--brown);transform:translateY(-2px);}
+.btn-outline{background:transparent;color:var(--brown-dark);font-family:'Cinzel',serif;font-size:0.67rem;letter-spacing:.18em;text-transform:uppercase;padding:14px 36px;border:1.5px solid var(--brown-dark);cursor:pointer;text-decoration:none;display:inline-block;transition:all .25s;}
+.btn-outline:hover{background:var(--brown-dark);color:var(--cream);}
+
+/* ── COMMON ── */
+section{padding:96px 48px;}
+.sec-label{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.26em;color:var(--gold);text-transform:uppercase;margin-bottom:10px;text-align:center;}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3.3rem);font-weight:400;color:var(--brown-dark);text-align:center;line-height:1.1;margin-bottom:12px;}
+.sec-title em{font-style:italic;color:var(--gold);}
+.rule{width:54px;height:1.5px;background:var(--gold);margin:16px auto 26px;opacity:.65;}
+.sec-intro{text-align:center;max-width:560px;margin:0 auto 56px;color:var(--brown);font-weight:300;line-height:1.9;font-size:.97rem;}
+
+/* ── STATS STRIP ── */
+.stats-strip{background:var(--brown-dark);padding:38px 48px;display:flex;justify-content:center;}
+.stat-item{flex:1;max-width:180px;text-align:center;padding:0 20px;border-right:1px solid rgba(200,150,62,.18);}
+.stat-item:last-child{border-right:none;}
+.stat-n{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:600;color:var(--gold-light);}
+.stat-l{font-family:'Cinzel',serif;font-size:.56rem;letter-spacing:.16em;color:rgba(245,239,224,.5);text-transform:uppercase;margin-top:4px;}
+
+/* ── ABOUT ── */
+.about{background:var(--beige);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;max-width:1040px;margin:0 auto;align-items:center;}
+.about-text h2{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:400;color:var(--brown-dark);line-height:1.2;margin-bottom:18px;}
+.about-text h2 em{font-style:italic;color:var(--gold);}
+.about-text p{color:var(--brown);font-weight:300;line-height:1.95;margin-bottom:14px;font-size:.95rem;}
+.value-list{display:flex;flex-direction:column;gap:14px;margin-top:22px;}
+.value-item{display:flex;align-items:flex-start;gap:14px;}
+.vdot{width:7px;height:7px;background:var(--gold);transform:rotate(45deg);flex-shrink:0;margin-top:7px;}
+.vtext{font-size:.92rem;color:var(--brown);font-weight:300;line-height:1.6;}
+.vtext strong{color:var(--brown-dark);font-weight:700;}
+
+/* CSS Zellige illustration */
+.zellige-frame{width:100%;max-width:360px;margin:0 auto;aspect-ratio:1;position:relative;display:flex;align-items:center;justify-content:center;}
+.zellige-outer{width:100%;height:100%;border:2px solid rgba(200,150,62,.3);position:relative;display:flex;align-items:center;justify-content:center;background:var(--cream);}
+.zellige-inner{width:82%;height:82%;border:1px solid rgba(200,150,62,.2);display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,rgba(200,150,62,.07),transparent);}
+.zellige-center{width:60%;height:60%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;}
+.z-star{color:var(--gold);font-size:2.8rem;line-height:1;opacity:.7;}
+.z-text{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;color:var(--brown-dark);text-align:center;line-height:1.5;}
+.z-sub{font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-top:8px;}
+/* corner ornaments */
+.zellige-outer::before,.zellige-outer::after{content:'✦';position:absolute;color:rgba(200,150,62,.3);font-size:.8rem;}
+.zellige-outer::before{top:10px;left:12px;}
+.zellige-outer::after{bottom:10px;right:12px;}
+.zellige-inner::before,.zellige-inner::after{content:'◆';position:absolute;color:rgba(200,150,62,.25);font-size:.7rem;}
+.zellige-inner::before{top:-2px;right:24px;}
+.zellige-inner::after{bottom:-2px;left:24px;}
+
+/* ── PRODUCTS ── */
+.products{background:var(--white);}
+.products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;max-width:1100px;margin:0 auto;}
+.product-card{background:var(--cream);padding:0 0 32px;transition:transform .3s,box-shadow .3s;position:relative;overflow:hidden;cursor:pointer;border:1px solid rgba(200,150,62,.1);}
+.product-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-light));transform:scaleX(0);transform-origin:left;transition:transform .35s;}
+.product-card:hover::after{transform:scaleX(1);}
+.product-card:hover{transform:translateY(-5px);box-shadow:0 22px 52px var(--shadow);}
+
+/* Product CSS illustrations */
+.product-visual{height:200px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.pv-classic{background:linear-gradient(135deg,#3D1F0A 0%,#6B3A1F 50%,#8B5A2B 100%);}
+.pv-modern{background:linear-gradient(135deg,#2C1506 0%,#C8963E 60%,#E8B96A 100%);}
+.pv-medical{background:linear-gradient(135deg,#1a0e05 0%,#4a2810 50%,#8B5A2B 100%);}
+.pv-pattern{position:absolute;inset:0;opacity:.12;}
+
+/* ─────────────────────────────────────────────────────────────────
+   COLLECTION — Image placeholders (uncomment when you have photos)
+   Also remove the <svg> inside the matching .product-visual in HTML
+   ───────────────────────────────────────────────────────────────── */
+
+.pv-classic {
+  background: url('traditionalbabouche.png') center/cover no-repeat;
+}
+
+
+
+.pv-modern {
+  background: url('revisited.png') center/cover no-repeat;
+}
+
+
+
+.pv-medical {
+  background: url('medical.png') center/cover no-repeat;
+}
+
+.babouche-icon{font-size:3.8rem;position:relative;z-index:1;filter:drop-shadow(0 4px 12px rgba(0,0,0,0.4));}
+.pv-label{position:absolute;bottom:12px;right:14px;font-family:'Cinzel',serif;font-size:.52rem;letter-spacing:.18em;color:rgba(246,240,226,.5);text-transform:uppercase;}
+
+.product-body{padding:28px 28px 0;}
+.product-badge{display:inline-block;background:rgba(200,150,62,.11);color:var(--gold);font-family:'Cinzel',serif;font-size:.53rem;letter-spacing:.18em;text-transform:uppercase;padding:4px 11px;margin-bottom:14px;}
+.product-name{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;color:var(--brown-dark);margin-bottom:10px;}
+.product-desc{color:var(--brown);font-weight:300;line-height:1.8;font-size:.91rem;margin-bottom:18px;}
+.product-features{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:20px;}
+.pf{background:rgba(200,150,62,.08);color:var(--brown-mid);font-size:.68rem;padding:3px 9px;font-family:'Cinzel',serif;letter-spacing:.08em;}
+.product-price{font-family:'Cormorant Garamond',serif;font-size:1.45rem;color:var(--gold);font-weight:600;}
+.product-price span{font-size:.8rem;color:var(--brown-mid);font-family:'Lato',sans-serif;font-weight:300;}
+.product-order{display:inline-block;margin-top:14px;font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brown-dark);border-bottom:1px solid var(--gold);padding-bottom:2px;text-decoration:none;transition:color .2s;cursor:pointer;}
+.product-order:hover{color:var(--gold);}
+
+/* ── GALLERY ── */
+.gallery{background:var(--beige);}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:220px 220px;gap:3px;max-width:1100px;margin:0 auto;}
+.g-item{position:relative;overflow:hidden;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.g-item:first-child{grid-column:1/3;grid-row:1/3;}
+.g-bg{position:absolute;inset:0;transition:transform .5s;}
+.g-item:hover .g-bg{transform:scale(1.05);}
+.g-overlay{position:absolute;inset:0;background:rgba(61,31,10,0);transition:background .35s;display:flex;align-items:center;justify-content:center;}
+.g-item:hover .g-overlay{background:rgba(61,31,10,.3);}
+.g-label{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.1rem;color:var(--cream);opacity:0;transition:opacity .3s;text-align:center;padding:0 12px;}
+.g-item:hover .g-label{opacity:1;}
+
+/* Gallery cell backgrounds */
+.gb1{background:linear-gradient(135deg,#3D1F0A,#8B5A2B);}
+.gb2{background:linear-gradient(135deg,#2C1506,#C8963E);}
+.gb3{background:linear-gradient(135deg,#6B3A1F,#E8B96A);}
+.gb4{background:linear-gradient(160deg,#1a0e05,#6B3A1F);}
+.gb5{background:linear-gradient(135deg,#4a2810,#C8963E);}
+
+
+/* ──────────────────────────────────────────────────────────────────
+   GALLERY — Image placeholders (uncomment when you have photos)
+   Also remove the <svg> icon inside the matching .g-item in HTML
+   ────────────────────────────────────────────────────────────────── */
+
+
+.gb1 {
+  background: url('babtrad.png') center/cover no-repeat;
+}
+
+
+
+.gb2 {
+  background: url('motifs.png') center/cover no-repeat;
+}
+
+
+
+.gb3 {
+  background: url('zellige.png') center/cover no-repeat;
+}
+
+
+.gb4 {
+  background: url('surmesure.png') center/cover no-repeat;
+}
+
+
+
+.gb5 {
+  background: url('atelier.png') center/cover no-repeat;
+}
+
+
+
+/* ── CUSTOM ── */
+.custom-sec{background:var(--brown-dark);color:var(--cream);text-align:center;position:relative;overflow:hidden;}
+.custom-sec::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 55% 65% at 50% 50%,rgba(200,150,62,.09),transparent);pointer-events:none;}
+/* background star pattern */
+.custom-sec::after{content:'';position:absolute;inset:0;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpolygon points='40,5 47,29 72,29 52,45 59,70 40,55 21,70 28,45 8,29 33,29' fill='none' stroke='%23C8963E' stroke-width='1'/%3E%3C/svg%3E");pointer-events:none;}
+.custom-sec .sec-title{color:var(--cream);}
+.custom-sec .sec-intro{color:rgba(245,239,224,.65);}
+.custom-sec .sec-label{color:rgba(200,150,62,.75);}
+.cpills{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;max-width:680px;margin:0 auto 48px;}
+.cpill{border:1px solid rgba(200,150,62,.32);padding:11px 24px;font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:.15em;color:var(--gold-light);text-transform:uppercase;cursor:pointer;transition:all .25s;user-select:none;}
+.cpill:hover,.cpill.active{background:var(--gold);color:var(--brown-dark);border-color:var(--gold);}
+.process{display:flex;max-width:880px;margin:44px auto 0;}
+.pstep{flex:1;text-align:center;padding:28px 18px;position:relative;}
+.pstep::after{content:'';position:absolute;top:38px;right:0;width:1px;height:36px;background:rgba(200,150,62,.22);}
+.pstep:last-child::after{display:none;}
+.pnum{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-style:italic;color:rgba(200,150,62,.22);line-height:1;margin-bottom:10px;}
+.ptitle{font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:.17em;color:var(--gold-light);text-transform:uppercase;margin-bottom:8px;}
+.ptext{font-size:.86rem;color:rgba(245,239,224,.5);font-weight:300;line-height:1.7;}
+
+/* ── TESTIMONIALS ── */
+.testimonials{background:var(--white);}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1040px;margin:0 auto;}
+.tcard{background:var(--cream);border:1px solid rgba(200,150,62,.13);padding:34px 26px;transition:box-shadow .3s;}
+.tcard:hover{box-shadow:0 12px 32px var(--shadow);}
+.tquote{font-size:3.2rem;color:var(--gold);font-family:'Cormorant Garamond',serif;line-height:.6;margin-bottom:16px;opacity:.45;}
+.ttext{font-size:.93rem;color:var(--brown);font-weight:300;line-height:1.85;font-style:italic;margin-bottom:22px;}
+.tstars{color:var(--gold);font-size:.82rem;margin-bottom:10px;letter-spacing:2px;}
+.tauthor{display:flex;align-items:center;gap:12px;}
+.tavatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-light));display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:600;color:var(--brown-dark);}
+.tname{font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:.13em;color:var(--brown-dark);text-transform:uppercase;}
+.tloc{font-size:.73rem;color:var(--brown-mid);font-weight:300;}
+
+/* ── FAQ ── */
+.faq{background:var(--beige);}
+.faq-list{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:2px;}
+.fitem{background:var(--cream);border:1px solid rgba(200,150,62,.13);overflow:hidden;}
+.fq{display:flex;justify-content:space-between;align-items:center;padding:20px 26px;cursor:pointer;user-select:none;transition:background .2s;}
+.fq:hover{background:rgba(200,150,62,.04);}
+.fqt{font-family:'Cormorant Garamond',serif;font-size:1.12rem;font-weight:600;color:var(--brown-dark);}
+.ficon{width:26px;height:26px;background:var(--gold);display:flex;align-items:center;justify-content:center;color:var(--brown-dark);font-size:.95rem;font-weight:700;flex-shrink:0;transition:transform .3s;font-family:monospace;}
+.fitem.open .ficon{transform:rotate(45deg);}
+.fa{max-height:0;overflow:hidden;transition:max-height .4s ease;}
+.fa-inner{padding:0 26px 20px;color:var(--brown);font-weight:300;line-height:1.85;font-size:.92rem;border-top:1px solid rgba(200,150,62,.12);padding-top:16px;}
+.fitem.open .fa{max-height:220px;}
+
+/* ── WHERE ── */
+.where{background:var(--white);}
+.where-cards{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:940px;margin:0 auto;}
+.wcard{background:var(--cream);border:1px solid rgba(200,150,62,.16);padding:42px 38px;transition:box-shadow .3s;position:relative;overflow:hidden;}
+.wcard::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-light));transform:scaleX(0);transform-origin:left;transition:transform .4s;}
+.wcard:hover::before{transform:scaleX(1);}
+.wcard:hover{box-shadow:0 14px 42px var(--shadow);}
+.wc-icon{width:54px;height:54px;background:linear-gradient(135deg,var(--gold),var(--gold-light));display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:22px;}
+.wc-title{font-family:'Cormorant Garamond',serif;font-size:1.65rem;font-weight:600;color:var(--brown-dark);margin-bottom:12px;}
+.wc-desc{color:var(--brown);font-weight:300;line-height:1.85;font-size:.92rem;margin-bottom:22px;}
+.wc-detail{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.13em;color:var(--gold);text-transform:uppercase;display:flex;align-items:center;gap:9px;margin-bottom:9px;}
+.wc-detail::before{content:'◆';font-size:.42rem;}
+.soc-row{display:flex;gap:9px;margin-top:22px;}
+.soc-btn{background:var(--brown-dark);color:var(--cream);padding:8px 16px;font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:.13em;text-transform:uppercase;text-decoration:none;transition:background .2s;}
+.soc-btn:hover{background:var(--brown);}
+
+/* ── ORDER FORM ── */
+.order-sec{background:var(--beige);}
+.order-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;max-width:980px;margin:0 auto;align-items:start;}
+.oinfo h3{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:400;color:var(--brown-dark);margin-bottom:14px;}
+.oinfo h3 em{font-style:italic;color:var(--gold);}
+.oinfo p{color:var(--brown);font-weight:300;line-height:1.9;margin-bottom:18px;font-size:.94rem;}
+.osteps{display:flex;flex-direction:column;gap:14px;margin-top:24px;}
+.ostep{display:flex;align-items:flex-start;gap:14px;}
+.onum{width:30px;height:30px;background:var(--gold);color:var(--brown-dark);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:600;flex-shrink:0;}
+.otext{padding-top:4px;font-size:.9rem;color:var(--brown);font-weight:300;line-height:1.6;}
+.otext strong{color:var(--brown-dark);font-weight:700;}
+.oform{background:var(--cream);border:1px solid rgba(200,150,62,.16);padding:38px 34px;}
+.fg{margin-bottom:18px;}
+.fl{display:block;font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:.17em;color:var(--gold);text-transform:uppercase;margin-bottom:7px;}
+.fi,.fsel,.fta{width:100%;background:var(--beige);border:1px solid rgba(200,150,62,.22);padding:11px 14px;font-family:'Lato',sans-serif;font-size:.92rem;color:var(--text);outline:none;transition:border-color .2s;-webkit-appearance:none;}
+.fi:focus,.fsel:focus,.fta:focus{border-color:var(--gold);}
+.fta{resize:vertical;min-height:92px;}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.fsuccess{display:none;background:rgba(200,150,62,.11);border:1px solid rgba(200,150,62,.28);padding:16px 20px;text-align:center;font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.15em;color:var(--gold);text-transform:uppercase;margin-top:14px;}
+
+/* ── CONTACT ── */
+.contact{background:var(--brown-dark);text-align:center;}
+.contact .sec-title{color:var(--cream);}
+.contact .sec-label{color:rgba(200,150,62,.7);}
+.contact .rule{background:rgba(200,150,62,.45);}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:880px;margin:0 auto 52px;}
+.ccard{background:rgba(255,255,255,.04);border:1px solid rgba(200,150,62,.13);padding:34px 22px;transition:border-color .25s,background .25s;}
+.ccard:hover{border-color:rgba(200,150,62,.45);background:rgba(200,150,62,.05);}
+.ccard-icon{font-size:1.7rem;display:block;margin-bottom:12px;}
+.ccard h4{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.19em;color:var(--gold);text-transform:uppercase;margin-bottom:9px;}
+.ccard p{font-weight:300;color:rgba(245,239,224,.6);font-size:.91rem;line-height:1.75;}
+.ccard a{color:var(--gold-light);text-decoration:none;}
+
+/* ── FOOTER ── */
+footer{background:#1E0C02;color:rgba(245,239,224,.4);text-align:center;padding:50px 48px 34px;}
+.flogo{font-family:'Cormorant Garamond',serif;font-size:2.1rem;font-weight:300;font-style:italic;color:var(--gold-light);margin-bottom:5px;}
+.ftag{font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:.27em;color:rgba(200,150,62,.45);text-transform:uppercase;margin-bottom:26px;}
+.flinks{display:flex;gap:26px;justify-content:center;margin-bottom:26px;flex-wrap:wrap;}
+.flinks a{font-family:'Cinzel',serif;font-size:.56rem;letter-spacing:.15em;color:rgba(245,239,224,.35);text-decoration:none;text-transform:uppercase;transition:color .2s;}
+.flinks a:hover{color:var(--gold-light);}
+.fsocs{display:flex;gap:11px;justify-content:center;margin-bottom:30px;}
+.fsoc{width:38px;height:38px;border:1px solid rgba(200,150,62,.22);display:flex;align-items:center;justify-content:center;color:rgba(200,150,62,.55);text-decoration:none;font-size:.95rem;transition:all .25s;}
+.fsoc:hover{background:var(--gold);color:var(--brown-dark);border-color:var(--gold);}
+.fcopy{font-size:.72rem;opacity:.38;}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+@keyframes pulse{0%,100%{opacity:.5;}50%{opacity:1;}}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ── LANG ── */
+.lf,.le,.la{display:none;}
+[data-lang="fr"] .lf{display:block;}
+[data-lang="en"] .le{display:block;}
+[data-lang="ar"] .la{display:block;}
+.lfi,.lei,.lai{display:none;}
+[data-lang="fr"] .lfi{display:inline;}
+[data-lang="en"] .lei{display:inline;}
+[data-lang="ar"] .lai{display:inline;}
+[data-lang="ar"]{direction:rtl;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  nav{padding:0 20px;}.nav-links{display:none;}
+  section{padding:68px 20px;}
+  .about-grid,.where-cards,.order-grid{grid-template-columns:1fr;gap:32px;}
+  .products-grid,.testi-grid,.cgrid{grid-template-columns:1fr;}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto;}
+  .g-item:first-child{grid-column:auto;grid-row:auto;}
+  .stats-strip{flex-wrap:wrap;gap:0;}
+  .stat-item{width:50%;border-right:none;border-bottom:1px solid rgba(200,150,62,.15);padding:16px;}
+  .process{flex-direction:column;}
+  .pstep::after{display:none;}
+  .lang-bar{padding:0 20px;}
+  .zellige-frame{max-width:260px;}
+}
+</style>
+</head>
+<body data-lang="fr">
+
+<!-- LANG BAR -->
+<div class="lang-bar">
+  <button class="lang-btn active" onclick="setLang('fr')">Français</button>
+  <span class="lang-sep">|</span>
+  <button class="lang-btn" onclick="setLang('en')">English</button>
+  <span class="lang-sep">|</span>
+  <button class="lang-btn" onclick="setLang('ar')">العربية</button>
+</div>
+
+<!-- NAV -->
+<nav id="mnav">
+  <a href="#" class="nav-logo">Marrabouche</a>
+  <ul class="nav-links">
+    <li><a href="#about"><span class="lfi">La Marque</span><span class="lei">About</span><span class="lai">من نحن</span></a></li>
+    <li><a href="#products"><span class="lfi">Collection</span><span class="lei">Collection</span><span class="lai">المنتجات</span></a></li>
+    <li><a href="#gallery"><span class="lfi">Galerie</span><span class="lei">Gallery</span><span class="lai">معرض</span></a></li>
+    <li><a href="#custom"><span class="lfi">Sur Mesure</span><span class="lei">Custom</span><span class="lai">تخصيص</span></a></li>
+    <li><a href="#where"><span class="lfi">Où Acheter</span><span class="lei">Where to Buy</span><span class="lai">أين تشتري</span></a></li>
+    <li><a href="#order" class="nav-cta"><span class="lfi">Commander</span><span class="lei">Order</span><span class="lai">اطلب</span></a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="orb orb1"></div><div class="orb orb2"></div>
+  <div class="hero-arch-deco"></div>
+  <div class="hero-arch-deco2"></div>
+
+  <div class="hero-badge">✦ Artisanat Marocain · Marrakech · منذ 2025 ✦</div>
+  <h1>Marra<em>bouche</em></h1>
+  <div class="hero-sub lf">L'Art du Fait Main</div>
+  <div class="hero-sub le">The Art of Handcraft</div>
+  <div class="hero-sub la">فن الصنع اليدوي</div>
+  <div class="divider"><i></i></div>
+  <p class="hero-desc lf">Des babouches marocaines façonnées à la main, alliant le savoir-faire ancestral des artisans de la Médina au confort et à l'élégance contemporaine.</p>
+  <p class="hero-desc le">Handcrafted Moroccan babouches blending the ancestral know-how of Medina artisans with modern comfort and timeless elegance.</p>
+  <p class="hero-desc la">بابوش مغربية مصنوعة يدويًا، تجمع بين الحرفية الأصيلة لحرفيي المدينة والراحة والأناقة المعاصرة.</p>
+
+  <!-- SVG Babouche illustration -->
+  <div class="hero-illustration">
+    <svg class="babouche-svg" width="260" height="110" viewBox="0 0 260 110" xmlns="http://www.w3.org/2000/svg" style="animation:float 4s ease-in-out infinite;">
+      <!-- Sole -->
+      <ellipse cx="130" cy="92" rx="118" ry="14" fill="#2C1506" opacity="0.15"/>
+      <!-- Main body -->
+      <path d="M20 75 Q10 40 40 25 Q80 8 130 10 Q180 8 210 20 Q240 32 245 55 Q248 68 240 75 Q200 88 130 90 Q60 90 20 75Z" fill="#6B3A1F"/>
+      <!-- Toe cap -->
+      <path d="M20 75 Q10 40 40 25 Q70 12 110 10 Q90 18 75 32 Q55 48 45 68 Q35 76 20 75Z" fill="#8B5A2B"/>
+      <!-- Gold trim top -->
+      <path d="M42 26 Q80 10 130 10 Q175 10 205 20" stroke="#C8963E" stroke-width="2" fill="none" opacity="0.8"/>
+      <!-- Embroidery pattern -->
+      <g opacity="0.7" fill="none" stroke="#E8B96A" stroke-width="0.8">
+        <path d="M90 45 L100 38 L110 45 L100 52Z"/>
+        <path d="M130 42 L142 34 L154 42 L142 50Z"/>
+        <path d="M170 46 L180 39 L190 46 L180 53Z"/>
+        <circle cx="100" cy="45" r="3" fill="#E8B96A" opacity="0.5"/>
+        <circle cx="142" cy="42" r="3" fill="#E8B96A" opacity="0.5"/>
+        <circle cx="180" cy="46" r="3" fill="#E8B96A" opacity="0.5"/>
+        <path d="M85 58 Q130 52 175 60" stroke-width="0.6"/>
+      </g>
+      <!-- Highlight -->
+      <path d="M130 12 Q170 10 200 22 Q175 16 130 16 Q85 16 60 24 Q80 14 130 12Z" fill="rgba(232,185,106,0.18)"/>
+    </svg>
+  </div>
+
+  <div class="hero-cta" style="margin-top:28px;">
+    <a href="#products" class="btn-gold lf">Découvrir la Collection</a>
+    <a href="#products" class="btn-gold le">Discover the Collection</a>
+    <a href="#products" class="btn-gold la">اكتشف المجموعة</a>
+    <a href="#order" class="btn-outline lf">Commander</a>
+    <a href="#order" class="btn-outline le">Order Now</a>
+    <a href="#order" class="btn-outline la">اطلب الآن</a>
+  </div>
+  <div class="scroll-hint">
+    <span class="lf">Découvrir</span><span class="le">Explore</span><span class="la">اكتشف</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat-item reveal"><div class="stat-n">100%</div><div class="stat-l lf">Fait Main</div><div class="stat-l le">Handmade</div><div class="stat-l la">صناعة يدوية</div></div>
+  <div class="stat-item reveal" style="transition-delay:.1s"><div class="stat-n">3</div><div class="stat-l lf">Gammes</div><div class="stat-l le">Collections</div><div class="stat-l la">مجموعات</div></div>
+  <div class="stat-item reveal" style="transition-delay:.2s"><div class="stat-n">6</div><div class="stat-l lf">Artisans</div><div class="stat-l le">Artisans</div><div class="stat-l la">حرفيون</div></div>
+  <div class="stat-item reveal" style="transition-delay:.3s"><div class="stat-n">∞</div><div class="stat-l lf">Personnalisations</div><div class="stat-l le">Customizations</div><div class="stat-l la">تخصيصات</div></div>
+  <div class="stat-item reveal" style="transition-delay:.4s"><div class="stat-n">2025</div><div class="stat-l lf">Fondée</div><div class="stat-l le">Founded</div><div class="stat-l la">تأسست</div></div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <div class="sec-label lf">Notre Histoire</div>
+      <div class="sec-label le">Our Story</div>
+      <div class="sec-label la">قصتنا</div>
+      <h2 class="lf">La rencontre entre<br><em>tradition et modernité</em></h2>
+      <h2 class="le">Where <em>tradition meets</em><br>modernity</h2>
+      <h2 class="la">حيث يلتقي <em>التراث</em><br>بالحداثة</h2>
+      <div class="rule" style="margin:16px 0;"></div>
+      <p class="lf">Née en 2025 au cœur de la Médina de Marrakech, Marrabouche est une entreprise artisanale dédiée à la fabrication de babouches marocaines en cuir naturel, par des artisans passionnés et respectueux des techniques ancestrales.</p>
+      <p class="le">Born in 2025 in the heart of Marrakech's Medina, Marrabouche is an artisan company dedicated to crafting Moroccan leather babouches by passionate craftspeople who honor ancestral techniques.</p>
+      <p class="la">وُلدت مراباوش عام 2025 في قلب المدينة القديمة بمراكش، وهي شركة حرفية متخصصة في صناعة البابوش المغربي من الجلد الطبيعي على يد حرفيين شغوفين.</p>
+      <div class="value-list">
+        <div class="value-item"><div class="vdot"></div><div class="vtext lf"><strong>Cuir naturel de qualité</strong> — Sélectionné avec soin pour durabilité et confort</div><div class="vtext le"><strong>Premium natural leather</strong> — Carefully selected for durability and comfort</div><div class="vtext la"><strong>جلد طبيعي عالي الجودة</strong> — مختار بعناية للمتانة والراحة</div></div>
+        <div class="value-item"><div class="vdot"></div><div class="vtext lf"><strong>Savoir-faire ancestral</strong> — Techniques transmises de génération en génération</div><div class="vtext le"><strong>Ancestral know-how</strong> — Techniques passed down through generations</div><div class="vtext la"><strong>الحرفية الأصيلة</strong> — تقنيات توارثتها الأجيال</div></div>
+        <div class="value-item"><div class="vdot"></div><div class="vtext lf"><strong>Personnalisation complète</strong> — Couleurs, motifs, tailles sur commande</div><div class="vtext le"><strong>Full customization</strong> — Colors, patterns, sizes on request</div><div class="vtext la"><strong>تخصيص كامل</strong> — الألوان والنقوش والمقاسات حسب الطلب</div></div>
+      </div>
+    </div>
+    <!-- Zellige CSS illustration -->
+    <div class="reveal" style="transition-delay:.18s;">
+      <div class="zellige-frame">
+        <div class="zellige-outer">
+          <div class="zellige-inner">
+            <div class="zellige-center">
+              <div class="z-star">✦</div>
+              <div class="z-text lf">L'art du fait main<br>depuis Marrakech</div>
+              <div class="z-text le">The art of handcraft<br>from Marrakech</div>
+              <div class="z-text la">فن الصنع اليدوي<br>من مراكش</div>
+              <div class="z-sub">Marrabouche · 2025</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="sec-label reveal lf">Nos Créations</div>
+  <div class="sec-label reveal le">Our Creations</div>
+  <div class="sec-label reveal la">منتجاتنا</div>
+  <h2 class="sec-title reveal lf">La <em>Collection</em></h2>
+  <h2 class="sec-title reveal le">The <em>Collection</em></h2>
+  <h2 class="sec-title reveal la"><em>المجموعة</em></h2>
+  <div class="rule reveal"></div>
+  <p class="sec-intro reveal lf">Trois gammes pensées pour tous les styles et toutes les occasions — du classique intemporel au confort médical.</p>
+  <p class="sec-intro reveal le">Three collections for every style and occasion — from timeless classics to medical comfort.</p>
+  <p class="sec-intro reveal la">ثلاث مجموعات لكل الأذواق والمناسبات، من الكلاسيكي الخالد إلى الراحة الطبية.</p>
+
+  <div class="products-grid">
+    <!-- Card 1 -->
+    <div class="product-card reveal">
+      <div class="product-visual pv-classic">
+        <div class="pv-pattern"></div>
+        <!-- SVG babouche classic -->
+        
+          <path d="M15 58 Q8 32 32 20 Q65 6 100 8 Q135 6 155 18 Q175 28 178 46 Q180 56 172 60 Q140 70 100 72 Q50 72 15 58Z" fill="#8B5A2B"/>
+          <path d="M15 58 Q8 32 32 20 Q58 9 85 8 Q68 15 58 28 Q44 42 38 56 Q28 63 15 58Z" fill="#6B3A1F"/>
+          <path d="M34 21 Q65 8 100 8 Q132 8 152 19" stroke="#E8B96A" stroke-width="1.8" fill="none" opacity="0.9"/>
+          <g fill="none" stroke="#E8B96A" stroke-width="0.9" opacity="0.8">
+            <path d="M68 34L76 27L84 34L76 41Z"/><path d="M100 31L110 23L120 31L110 39Z"/><path d="M132 35L140 28L148 35L140 42Z"/>
+          </g>
+        </svg>
+        <div class="pv-label lf">Classique</div><div class="pv-label le">Classic</div><div class="pv-label la">كلاسيك</div>
+      </div>
+      <div class="product-body">
+        <div class="product-badge lf">Gamme Classique</div><div class="product-badge le">Classic Line</div><div class="product-badge la">الكلاسيكية</div>
+        <div class="product-name lf">Babouche Traditionnelle</div><div class="product-name le">Traditional Babouche</div><div class="product-name la">البابوش التقليدي</div>
+        <p class="product-desc lf">La babouche marocaine authentique en cuir naturel avec motifs brodés traditionnels. Fidèle au savoir-faire de la Médina.</p>
+        <p class="product-desc le">The authentic Moroccan babouche in natural leather with traditional embroidered patterns. True to the Medina's craft heritage.</p>
+        <p class="product-desc la">البابوش المغربي الأصيل من جلد طبيعي مع نقوش مطرزة تقليدية، وفيًا لإرث المدينة القديمة.</p>
+        <div class="product-features">
+          <span class="pf lf">Cuir naturel</span><span class="pf le">Natural leather</span><span class="pf la">جلد طبيعي</span>
+          <span class="pf lf">Broderie main</span><span class="pf le">Hand embroidery</span><span class="pf la">تطريز يدوي</span>
+          <span class="pf">35 – 46</span>
+        </div>
+        <div class="product-price">180 – 280 MAD <span class="lf">/paire</span><span class="le">/pair</span><span class="la">/زوج</span></div>
+        <a href="#order" class="product-order lf">Commander →</a>
+        <a href="#order" class="product-order le">Order Now →</a>
+        <a href="#order" class="product-order la">← اطلب الآن</a>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="product-card reveal" style="transition-delay:.12s">
+      <div class="product-visual pv-modern">
+        <div class="pv-pattern"></div>
+        
+          <path d="M15 58 Q8 32 32 20 Q65 6 100 8 Q135 6 155 18 Q175 28 178 46 Q180 56 172 60 Q140 70 100 72 Q50 72 15 58Z" fill="#3D1F0A"/>
+          <path d="M34 21 Q65 8 100 8 Q132 8 152 19" stroke="#F6F0E2" stroke-width="2.2" fill="none" opacity="0.9"/>
+          <path d="M34 28 Q65 16 100 16 Q132 16 150 26" stroke="#C8963E" stroke-width="1.2" fill="none" opacity="0.7"/>
+          <g fill="#C8963E" opacity="0.85">
+            <rect x="72" y="40" width="4" height="18" rx="2"/><rect x="66" y="46" width="16" height="4" rx="2"/>
+            <rect x="106" y="38" width="4" height="20" rx="2"/><rect x="100" y="44" width="16" height="4" rx="2"/>
+            <rect x="140" y="40" width="4" height="18" rx="2"/><rect x="134" y="46" width="16" height="4" rx="2"/>
+          </g>
+        </svg>
+        <div class="pv-label lf">Moderne</div><div class="pv-label le">Modern</div><div class="pv-label la">عصري</div>
+      </div>
+      <div class="product-body">
+        <div class="product-badge lf">Gamme Moderne</div><div class="product-badge le">Modern Line</div><div class="product-badge la">العصرية</div>
+        <div class="product-name lf">Modèle Revisité</div><div class="product-name le">Modern Revisited</div><div class="product-name la">النموذج العصري</div>
+        <p class="product-desc lf">La tradition réinterprétée avec une touche contemporaine. Lignes épurées, coloris tendance et finitions soignées.</p>
+        <p class="product-desc le">Tradition reimagined with a contemporary touch. Clean lines, trendy colors and refined finishes.</p>
+        <p class="product-desc la">التراث يُعاد تفسيره بلمسة معاصرة. خطوط نظيفة وألوان عصرية وتشطيبات راقية.</p>
+        <div class="product-features">
+          <span class="pf lf">Design épuré</span><span class="pf le">Clean design</span><span class="pf la">تصميم عصري</span>
+          <span class="pf lf">15+ coloris</span><span class="pf le">15+ colors</span><span class="pf la">15+ لون</span>
+          <span class="pf lf">Mixte</span><span class="pf le">Unisex</span><span class="pf la">للجميع</span>
+        </div>
+        <div class="product-price">220 – 350 MAD <span class="lf">/paire</span><span class="le">/pair</span><span class="la">/زوج</span></div>
+        <a href="#order" class="product-order lf">Commander →</a>
+        <a href="#order" class="product-order le">Order Now →</a>
+        <a href="#order" class="product-order la">← اطلب الآن</a>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="product-card reveal" style="transition-delay:.24s">
+      <div class="product-visual pv-medical">
+        <div class="pv-pattern"></div>
+        
+          <path d="M15 60 Q8 34 32 22 Q65 8 100 10 Q135 8 155 20 Q175 30 178 48 Q180 58 172 62 Q140 72 100 74 Q50 74 15 60Z" fill="#5a3015"/>
+          <!-- comfort sole -->
+          <path d="M20 65 Q100 75 175 62" stroke="#E8B96A" stroke-width="2.5" fill="none" opacity="0.6"/>
+          <path d="M20 68 Q100 78 175 65" stroke="#C8963E" stroke-width="1.5" fill="none" opacity="0.4"/>
+          <path d="M34 23 Q65 10 100 10 Q132 10 152 21" stroke="#E8B96A" stroke-width="2" fill="none" opacity="0.9"/>
+          <!-- leaf motif -->
+          <g fill="none" stroke="#E8B96A" stroke-width="1" opacity="0.75">
+            <ellipse cx="80" cy="42" rx="12" ry="7" transform="rotate(-20,80,42)"/>
+            <ellipse cx="110" cy="40" rx="12" ry="7" transform="rotate(10,110,40)"/>
+            <ellipse cx="140" cy="43" rx="10" ry="6" transform="rotate(-15,140,43)"/>
+            <line x1="80" y1="42" x2="80" y2="55"/>
+            <line x1="110" y1="40" x2="110" y2="53"/>
+            <line x1="140" y1="43" x2="140" y2="54"/>
+          </g>
+        </svg>
+        <div class="pv-label lf">Confort</div><div class="pv-label le">Comfort</div><div class="pv-label la">راحة</div>
+      </div>
+      <div class="product-body">
+        <div class="product-badge lf">Gamme Confort</div><div class="product-badge le">Comfort Line</div><div class="product-badge la">الراحة</div>
+        <div class="product-name lf">Babouche Médicale</div><div class="product-name le">Comfort Babouche</div><div class="product-name la">البابوش الطبي</div>
+        <p class="product-desc lf">Conçue pour les pieds sensibles, avec semelle ergonomique et cuir souple. Confort quotidien sans compromis.</p>
+        <p class="product-desc le">Designed for sensitive feet, with ergonomic insole and soft leather. Daily comfort without compromise.</p>
+        <p class="product-desc la">مصمم للأقدام الحساسة، بنعل مريح وجلد ناعم. راحة يومية بلا تنازلات.</p>
+        <div class="product-features">
+          <span class="pf lf">Semelle ortho</span><span class="pf le">Ortho sole</span><span class="pf la">نعل طبي</span>
+          <span class="pf lf">Cuir souple</span><span class="pf le">Soft leather</span><span class="pf la">جلد ناعم</span>
+          <span class="pf lf">Pieds sensibles</span><span class="pf le">Sensitive feet</span><span class="pf la">أقدام حساسة</span>
+        </div>
+        <div class="product-price">260 – 420 MAD <span class="lf">/paire</span><span class="le">/pair</span><span class="la">/زوج</span></div>
+        <a href="#order" class="product-order lf">Commander →</a>
+        <a href="#order" class="product-order le">Order Now →</a>
+        <a href="#order" class="product-order la">← اطلب الآن</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="sec-label reveal lf">Nos Réalisations</div>
+  <div class="sec-label reveal le">Our Work</div>
+  <div class="sec-label reveal la">أعمالنا</div>
+  <h2 class="sec-title reveal lf"><em>Galerie</em></h2>
+  <h2 class="sec-title reveal le"><em>Gallery</em></h2>
+  <h2 class="sec-title reveal la"><em>معرض الصور</em></h2>
+  <div class="rule reveal"></div>
+  <div class="gallery-grid reveal">
+    <div class="g-item">
+      <div class="g-bg gb1" style="position:absolute;inset:0;"></div>
+      <div class="g-inner-pattern"></div>
+      
+        <path d="M15 58 Q8 32 32 20 Q65 6 100 8 Q135 6 155 18 Q175 28 178 46 Q180 56 172 60 Q140 70 100 72 Q50 72 15 58Z" fill="#8B5A2B"/>
+        <path d="M34 21 Q65 8 100 8 Q132 8 152 19" stroke="#E8B96A" stroke-width="2" fill="none"/>
+        <path d="M68 34L76 27L84 34L76 41Z M100 31L110 23L120 31L110 39Z M132 35L140 28L148 35L140 42Z" fill="none" stroke="#E8B96A" stroke-width="1"/>
+      </svg>
+      <div class="g-overlay"><span class="lf"></span><span class="le">Classic Collection</span><span class="la">المجموعة الكلاسيكية</span></div>
+    </div>
+    <div class="g-item">
+      <div class="g-bg gb2" style="position:absolute;inset:0;"></div>
+      <div class="g-inner-pattern"></div>
+     
+        <polygon points="40,5 47,29 72,29 52,45 59,70 40,55 21,70 28,45 8,29 33,29" fill="none" stroke="#E8B96A" stroke-width="1.5"/>
+        <circle cx="40" cy="40" r="8" fill="none" stroke="#C8963E" stroke-width="1"/>
+        <circle cx="40" cy="40" r="3" fill="#E8B96A"/>
+      </svg>
+      <div class="g-overlay"><span class="lf"></span><span class="le"></span><span class="la">ا</span></div>
+    </div>
+    <div class="g-item">
+      <div class="g-bg gb3" style="position:absolute;inset:0;"></div>
+      <div class="g-inner-pattern"></div>
+    
+        <path d="M40 5 L75 40 L40 75 L5 40Z" fill="none" stroke="#3D1F0A" stroke-width="2"/>
+        <path d="M40 15 L65 40 L40 65 L15 40Z" fill="none" stroke="#3D1F0A" stroke-width="1.2"/>
+        <path d="M40 25 L55 40 L40 55 L25 40Z" fill="rgba(61,31,10,0.3)"/>
+        <circle cx="40" cy="40" r="5" fill="#3D1F0A" opacity="0.5"/>
+      </svg>
+      <div class="g-overlay"><span class="lf"></span><span class="le"></span><span class="la"></span></div>
+    </div>
+    <div class="g-item">
+      <div class="g-bg gb4" style="position:absolute;inset:0;"></div>
+      <div class="g-inner-pattern"></div>
+ 
+        <path d="M40 8 Q52 20 72 20 Q60 32 72 52 Q52 52 40 72 Q28 52 8 52 Q20 32 8 20 Q28 20 40 8Z" fill="none" stroke="#E8B96A" stroke-width="1.5"/>
+        <path d="M40 18 Q50 28 62 28 Q52 38 62 48 Q52 50 40 62 Q28 50 18 48 Q28 38 18 28 Q30 28 40 18Z" fill="none" stroke="#C8963E" stroke-width="1"/>
+        <circle cx="40" cy="40" r="6" fill="none" stroke="#E8B96A" stroke-width="1"/>
+      </svg>
+      <div class="g-overlay"><span class="lf"></span><span class="le"></span><span class="la"></span></div>
+    </div>
+    <div class="g-item">
+      <div class="g-bg gb5" style="position:absolute;inset:0;"></div>
+      <div class="g-inner-pattern"></div>
+      
+        <circle cx="40" cy="40" r="32" fill="none" stroke="#E8B96A" stroke-width="1.2"/>
+        <circle cx="40" cy="40" r="22" fill="none" stroke="#C8963E" stroke-width="0.8"/>
+        <g fill="none" stroke="#E8B96A" stroke-width="0.8">
+          <line x1="40" y1="8" x2="40" y2="20"/><line x1="40" y1="60" x2="40" y2="72"/>
+          <line x1="8" y1="40" x2="20" y2="40"/><line x1="60" y1="40" x2="72" y2="40"/>
+          <line x1="17" y1="17" x2="25" y2="25"/><line x1="55" y1="55" x2="63" y2="63"/>
+          <line x1="63" y1="17" x2="55" y2="25"/><line x1="25" y1="55" x2="17" y2="63"/>
+        </g>
+        <circle cx="40" cy="40" r="8" fill="rgba(200,150,62,0.3)"/>
+      </svg>
+      <div class="g-overlay"><span class="lf"></span><span class="le"></span><span class="la"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOM -->
+<section class="custom-sec" id="custom">
+  <div class="sec-label la">التخصيص</div><div class="sec-label lf">Sur Mesure</div><div class="sec-label le">Customization</div>
+  <h2 class="sec-title reveal lf">Votre Babouche, <em style="color:var(--gold-light)">Unique</em></h2>
+  <h2 class="sec-title reveal le">Your Babouche, <em style="color:var(--gold-light)">Unique</em></h2>
+  <h2 class="sec-title reveal la">بابوشك، <em style="color:var(--gold-light)">فريد من نوعه</em></h2>
+  <div class="rule reveal" style="background:rgba(200,150,62,.45);"></div>
+  <p class="sec-intro reveal lf">Choisissez chaque détail. Nos artisans fabriquent selon vos désirs.</p>
+  <p class="sec-intro reveal le">Choose every detail. Our artisans craft according to your wishes.</p>
+  <p class="sec-intro reveal la">اختر كل تفصيل. حرفاؤنا يصنعون وفق رغبتك.</p>
+  <div class="cpills reveal">
+    <div class="cpill active lf">Couleurs</div><div class="cpill active le">Colors</div><div class="cpill active la">الألوان</div>
+    <div class="cpill lf">Motifs</div><div class="cpill le">Patterns</div><div class="cpill la">النقوش</div>
+    <div class="cpill lf">Tailles</div><div class="cpill le">Sizes</div><div class="cpill la">المقاسات</div>
+    <div class="cpill lf">Broderies</div><div class="cpill le">Embroidery</div><div class="cpill la">التطريز</div>
+    <div class="cpill lf">Matières</div><div class="cpill le">Materials</div><div class="cpill la">الخامات</div>
+  </div>
+  <div class="process reveal">
+    <div class="pstep"><div class="pnum">01</div><div class="ptitle lf">Choisissez</div><div class="ptitle le">Choose</div><div class="ptitle la">اختر</div><p class="ptext lf">Couleur, motif, taille</p><p class="ptext le">Color, pattern, size</p><p class="ptext la">اللون والنقش والمقاس</p></div>
+    <div class="pstep"><div class="pnum">02</div><div class="ptitle lf">Commandez</div><div class="ptitle le">Order</div><div class="ptitle la">اطلب</div><p class="ptext lf">Via formulaire ou WhatsApp</p><p class="ptext le">Via form or WhatsApp</p><p class="ptext la">عبر النموذج أو واتساب</p></div>
+    <div class="pstep"><div class="pnum">03</div><div class="ptitle lf">Fabrication</div><div class="ptitle le">Crafting</div><div class="ptitle la">الصنع</div><p class="ptext lf">Artisans à l'oeuvre</p><p class="ptext le">Artisans at work</p><p class="ptext la">الحرفيون يعملون</p></div>
+    <div class="pstep"><div class="pnum">04</div><div class="ptitle lf">Livraison</div><div class="ptitle le">Delivery</div><div class="ptitle la">التوصيل</div><p class="ptext lf">Partout au Maroc</p><p class="ptext le">Across Morocco</p><p class="ptext la">في كل أنحاء المغرب</p></div>
+  </div>
+  <div class="reveal" style="margin-top:44px;">
+    <a href="#order" class="btn-gold lf">Créer ma Babouche</a>
+    <a href="#order" class="btn-gold le">Create My Babouche</a>
+    <a href="#order" class="btn-gold la">أنشئ بابوشي</a>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="sec-label reveal lf">Ce qu'ils disent</div><div class="sec-label reveal le">What They Say</div><div class="sec-label reveal la">آراء العملاء</div>
+  <h2 class="sec-title reveal lf">Avis <em>Clients</em></h2><h2 class="sec-title reveal le">Customer <em>Reviews</em></h2><h2 class="sec-title reveal la">تقييمات <em>العملاء</em></h2>
+  <div class="rule reveal"></div>
+  <div class="testi-grid">
+    <div class="tcard reveal"><div class="tquote">"</div><p class="ttext lf">Des babouches d'une qualité exceptionnelle ! Le cuir est souple, les broderies magnifiques. Reçues en 3 jours. Je recommande vivement Marrabouche.</p><p class="ttext le">Exceptional quality babouches! The leather is supple, the embroidery beautiful. Received in 3 days. Highly recommend Marrabouche.</p><p class="ttext la">بابوش بجودة استثنائية! الجلد ناعم والتطريز رائع. استلمتها في 3 أيام. أنصح بها بشدة.</p><div class="tstars">★★★★★</div><div class="tauthor"><div class="tavatar">F</div><div><div class="tname">Anas L.</div><div class="tloc">Casablanca, Maroc</div></div></div></div>
+    <div class="tcard reveal" style="transition-delay:.12s"><div class="tquote">"</div><p class="ttext lf">J'ai commandé une paire sur mesure pour mon mari — exactement les couleurs demandées. L'authenticité marocaine avec un service moderne.</p><p class="ttext le">I ordered a custom pair for my husband — exactly the colors I asked for. Moroccan authenticity with modern service.</p><p class="ttext la">طلبت زوجًا مخصصًا لزوجي بالألوان المطلوبة تمامًا. الأصالة المغربية مع خدمة عصرية.</p><div class="tstars">★★★★★</div><div class="tauthor"><div class="tavatar">S</div><div><div class="tname">Aya T.</div><div class="tloc">Marrakech, Maroc</div></div></div></div>
+    <div class="tcard reveal" style="transition-delay:.24s"><div class="tquote">"</div><p class="ttext le">As a tourist visiting Marrakech, my Marrabouche babouches are my best souvenir — beautiful, comfortable and truly handmade. Shipping was fast!</p><p class="ttext lf">En tant que touriste visitant Marrakech, mes babouches Marrabouche sont mon meilleur souvenir — beaux, confortables et vraiment faits main.</p><p class="ttext la">كسائح زرت مراكش، بابوش مراباوش هو أجمل تذكار — جميل ومريح وصناعة يدوية حقيقية.</p><div class="tstars">★★★★★</div><div class="tauthor"><div class="tavatar">J</div><div><div class="tname">James K.</div><div class="tloc">London, UK</div></div></div></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="sec-label reveal lf">Questions Fréquentes</div><div class="sec-label reveal le">FAQ</div><div class="sec-label reveal la">الأسئلة الشائعة</div>
+  <h2 class="sec-title reveal lf"><em>FAQ</em></h2><h2 class="sec-title reveal le"><em>FAQ</em></h2><h2 class="sec-title reveal la"><em>الأسئلة الشائعة</em></h2>
+  <div class="rule reveal"></div>
+  <div class="faq-list reveal">
+    <div class="fitem">
+      <div class="fq" onclick="toggleFaq(this)">
+        <span class="fqt lf">Quels sont les délais de livraison ?</span><span class="fqt le">What are the delivery times?</span><span class="fqt la">ما هي مواعيد التوصيل؟</span>
+        <div class="ficon">+</div>
+      </div>
+      <div class="fa"><div class="fa-inner"><span class="lf">Livraison sous 2 à 5 jours ouvrables partout au Maroc. Pour les commandes personnalisées, comptez 5 à 10 jours de fabrication + livraison.</span><span class="le">Delivery within 2 to 5 business days across Morocco. For custom orders, allow 5 to 10 working days for production + delivery.</span><span class="la">التوصيل خلال 2 إلى 5 أيام عمل في المغرب. للطلبات المخصصة، 5 إلى 10 أيام للصنع + التوصيل.</span></div></div>
+    </div>
+    <div class="fitem">
+      <div class="fq" onclick="toggleFaq(this)">
+        <span class="fqt lf">Comment prendre ma pointure ?</span><span class="fqt le">How do I find my size?</span><span class="fqt la">كيف أحدد مقاسي؟</span>
+        <div class="ficon">+</div>
+      </div>
+      <div class="fa"><div class="fa-inner"><span class="lf">Tracez votre pied sur une feuille et mesurez du talon au gros orteil. Ou contactez-nous directement sur WhatsApp, nous vous guiderons avec plaisir.</span><span class="le">Trace your foot on paper and measure heel to big toe. Or contact us on WhatsApp — we'll guide you gladly.</span><span class="la">ارسم قدمك على ورقة وقِس الطول. أو تواصل معنا عبر واتساب وسنرشدك بكل سرور.</span></div></div>
+    </div>
+    <div class="fitem">
+      <div class="fq" onclick="toggleFaq(this)">
+        <span class="fqt lf">Proposez-vous des retours ou échanges ?</span><span class="fqt le">Do you offer returns or exchanges?</span><span class="fqt la">هل تقبلون الإرجاع أو التبديل؟</span>
+        <div class="ficon">+</div>
+      </div>
+      <div class="fa"><div class="fa-inner"><span class="lf">Échange possible sous 7 jours si la taille ne convient pas (article non porté, emballage d'origine). Les commandes personnalisées ne sont pas échangeables sauf défaut de fabrication.</span><span class="le">Exchange within 7 days if size doesn't fit (unworn, original packaging). Custom orders are non-exchangeable except for manufacturing defects.</span><span class="la">التبديل ممكن خلال 7 أيام إذا لم يناسب المقاس. الطلبات المخصصة غير قابلة للتبديل إلا في حالة عيب في الصنع.</span></div></div>
+    </div>
+    <div class="fitem">
+      <div class="fq" onclick="toggleFaq(this)">
+        <span class="fqt lf">Comment payer ma commande ?</span><span class="fqt le">How can I pay?</span><span class="fqt la">كيف يمكنني الدفع؟</span>
+        <div class="ficon">+</div>
+      </div>
+      <div class="fa"><div class="fa-inner"><span class="lf">Paiement à la livraison (contre-remboursement), virement bancaire, ou via WhatsApp. En boutique : espèces ou carte.</span><span class="le">Cash on delivery, bank transfer, or via WhatsApp. In-store: cash or card.</span><span class="la">الدفع عند الاستلام، أو تحويل بنكي، أو عبر واتساب. في المتجر: نقدًا أو ببطاقة.</span></div></div>
+    </div>
+    <div class="fitem">
+      <div class="fq" onclick="toggleFaq(this)">
+        <span class="fqt lf">Livrez-vous en dehors du Maroc ?</span><span class="fqt le">Do you ship internationally?</span><span class="fqt la">هل تشحنون خارج المغرب؟</span>
+        <div class="ficon">+</div>
+      </div>
+      <div class="fa"><div class="fa-inner"><span class="lf">Pour l'instant livraison principalement au Maroc. Pour les commandes internationales, contactez-nous par email ou WhatsApp pour un devis personnalisé.</span><span class="le">Currently shipping mainly within Morocco. For international orders, contact us by email or WhatsApp for a custom quote.</span><span class="la">حاليًا نشحن داخل المغرب بشكل أساسي. للطلبات الدولية، تواصل معنا للحصول على عرض سعر.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHERE -->
+<section class="where" id="where">
+  <div class="sec-label reveal lf">Trouver Nos Produits</div><div class="sec-label reveal le">Find Our Products</div><div class="sec-label reveal la">أين تجدنا</div>
+  <h2 class="sec-title reveal lf">Où <em>Acheter</em></h2><h2 class="sec-title reveal le">Where to <em>Buy</em></h2><h2 class="sec-title reveal la">أين <em>تشتري</em></h2>
+  <div class="rule reveal"></div>
+  <p class="sec-intro reveal lf">Boutique à Marrakech ou commande en ligne — Marrabouche est accessible à tous.</p>
+  <p class="sec-intro reveal le">Boutique in Marrakech or online order — Marrabouche is accessible to all.</p>
+  <p class="sec-intro reveal la">متجر في مراكش أو طلب عبر الإنترنت — مراباوش في متناول الجميع.</p>
+  <div class="where-cards">
+    <div class="wcard reveal">
+      <div class="wc-icon">🏛️</div>
+      <div class="wc-title lf">Boutique Physique</div><div class="wc-title le">Physical Store</div><div class="wc-title la">المتجر الفعلي</div>
+      <p class="wc-desc lf">Visitez notre boutique au cœur de la Médina. Essayez, touchez, choisissez parmi toute notre collection et repartez avec vos babouches le jour même.</p>
+      <p class="wc-desc le">Visit our store in the heart of the Medina. Try, touch, choose from our full collection and leave with your babouches the same day.</p>
+      <p class="wc-desc la">زوروا متجرنا في قلب المدينة القديمة. جرّب والمس واختر من مجموعتنا وغادر بالبابوش في نفس اليوم.</p>
+      <div class="wc-detail lf">Médina, Marrakech — Jamaa El Fna</div><div class="wc-detail le">Medina, Marrakech — near Jamaa El Fna</div><div class="wc-detail la">المدينة القديمة، مراكش — قرب جامع الفنا</div>
+      <div class="wc-detail">+212 6 12 89 64 60</div>
+      <div class="wc-detail lf">Lun–Sam : 9h–19h</div><div class="wc-detail le">Mon–Sat: 9am–7pm</div><div class="wc-detail la">الاثنين–السبت: 9ص–7م</div>
+    </div>
+    <div class="wcard reveal" style="transition-delay:.15s">
+      <div class="wc-icon">📱</div>
+      <div class="wc-title lf">Commande en Ligne</div><div class="wc-title le">Online Order</div><div class="wc-title la">الطلب عبر الإنترنت</div>
+      <p class="wc-desc lf">Commandez via notre formulaire, WhatsApp ou réseaux sociaux. Livraison soignée partout au Maroc avec emballage cadeau offert.</p>
+      <p class="wc-desc le">Order via our form, WhatsApp or social media. Careful delivery across Morocco with free gift packaging included.</p>
+      <p class="wc-desc la">اطلب عبر نموذجنا أو واتساب أو منصات التواصل. توصيل في كل المغرب مع تغليف هدية مجاني.</p>
+      <div class="wc-detail">WhatsApp : +212 6 12 89 64 60</div>
+      <div class="wc-detail">contact@marrabouche.ma</div>
+      <div class="wc-detail">www.marrabouche.ma</div>
+      <div class="soc-row">
+        <a href="#" class="soc-btn">Instagram</a>
+        <a href="#" class="soc-btn">Facebook</a>
+        <a href="#" class="soc-btn">TikTok</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER FORM -->
+<section class="order-sec" id="order">
+  <div class="order-grid">
+    <div class="oinfo reveal">
+      <div class="sec-label" style="text-align:left;"><span class="lf">Passer Commande</span><span class="le">Place an Order</span><span class="la">اطلب الآن</span></div>
+      <h3 class="lf">Commandez votre paire <em>idéale</em></h3>
+      <h3 class="le">Order your <em>perfect pair</em></h3>
+      <h3 class="la">اطلب <em>زوجك المثالي</em></h3>
+      <p class="lf">Remplissez le formulaire et nous vous contacterons dans les 24h pour confirmer votre commande.</p>
+      <p class="le">Fill in the form and we'll contact you within 24h to confirm your order.</p>
+      <p class="la">املأ النموذج وسنتواصل معك خلال 24 ساعة لتأكيد طلبك.</p>
+      <div class="osteps">
+        <div class="ostep"><div class="onum">1</div><div class="otext lf"><strong>Remplissez</strong> le formulaire avec vos préférences</div><div class="otext le"><strong>Fill</strong> the form with your preferences</div><div class="otext la"><strong>املأ</strong> النموذج بتفضيلاتك</div></div>
+        <div class="ostep"><div class="onum">2</div><div class="otext lf"><strong>Confirmation</strong> sous 24h par WhatsApp</div><div class="otext le"><strong>Confirmation</strong> within 24h via WhatsApp</div><div class="otext la"><strong>تأكيد</strong> خلال 24 ساعة عبر واتساب</div></div>
+        <div class="ostep"><div class="onum">3</div><div class="otext lf"><strong>Paiement</strong> à la livraison ou par virement</div><div class="otext le"><strong>Payment</strong> on delivery or by transfer</div><div class="otext la"><strong>الدفع</strong> عند الاستلام أو بتحويل</div></div>
+      </div>
+    </div>
+    <div class="reveal" style="transition-delay:.15s">
+      <div class="oform">
+        <div class="frow">
+          <div class="fg"><label class="fl lf">Prénom & Nom</label><label class="fl le">Full Name</label><label class="fl la">الاسم الكامل</label><input type="text" class="fi" placeholder="Votre nom complet"></div>
+          <div class="fg"><label class="fl lf">Téléphone / WhatsApp</label><label class="fl le">Phone / WhatsApp</label><label class="fl la">الهاتف</label><input type="tel" class="fi" placeholder="+212 6XX XXX XXX"></div>
+        </div>
+        <div class="fg">
+          <label class="fl lf">Modèle souhaité</label><label class="fl le">Desired Model</label><label class="fl la">النموذج المطلوب</label>
+          <select class="fsel">
+            <option>Babouche Traditionnelle — 180–280 MAD</option>
+            <option>Modèle Revisité (Moderne) — 220–350 MAD</option>
+            <option>Babouche Médicale/Confort — 260–420 MAD</option>
+            <option>Personnalisé (sur mesure)</option>
+          </select>
+        </div>
+        <div class="frow">
+          <div class="fg"><label class="fl lf">Pointure</label><label class="fl le">Size</label><label class="fl la">المقاس</label><input type="text" class="fi" placeholder="Ex: 42"></div>
+          <div class="fg"><label class="fl lf">Couleur souhaitée</label><label class="fl le">Desired Color</label><label class="fl la">اللون المطلوب</label><input type="text" class="fi" placeholder="Ex: Brun naturel"></div>
+        </div>
+        <div class="fg"><label class="fl lf">Ville de livraison</label><label class="fl le">Delivery City</label><label class="fl la">مدينة التوصيل</label><input type="text" class="fi" placeholder="Ex: Casablanca"></div>
+        <div class="fg"><label class="fl lf">Message / Personnalisation</label><label class="fl le">Message / Customization</label><label class="fl la">رسالة / تخصيص</label><textarea class="fta" placeholder="Décrivez vos souhaits de personnalisation..."></textarea></div>
+        <button class="btn-gold" style="width:100%;padding:17px;text-align:center;" onclick="submitOrder(this)">
+          <span class="lf">Envoyer ma Commande ✦</span>
+          <span class="le">Send My Order ✦</span>
+          <span class="la">✦ إرسال طلبي</span>
+        </button>
+        <div class="fsuccess" id="fsuccess">
+          <span class="lf">✦ Commande reçue ! Nous vous contacterons dans les 24h. ✦</span>
+          <span class="le">✦ Order received! We'll contact you within 24h. ✦</span>
+          <span class="la">✦ تم استلام الطلب! سنتواصل معك خلال 24 ساعة. ✦</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="sec-label lf">Nous Joindre</div><div class="sec-label le">Contact Us</div><div class="sec-label la">تواصل معنا</div>
+  <h2 class="sec-title reveal lf"><em>Contact</em></h2><h2 class="sec-title reveal le"><em>Contact</em></h2><h2 class="sec-title reveal la"><em>التواصل</em></h2>
+  <div class="rule reveal"></div>
+  <div class="cgrid">
+    <div class="ccard reveal"><span class="ccard-icon">📍</span><h4 class="lf">Adresse</h4><h4 class="le">Address</h4><h4 class="la">العنوان</h4><p>Médina de Marrakech<br>Jamaa El Fna, Maroc</p></div>
+    <div class="ccard reveal" style="transition-delay:.1s"><span class="ccard-icon">📞</span><h4 class="lf">Téléphone & WhatsApp</h4><h4 class="le">Phone & WhatsApp</h4><h4 class="la">الهاتف وواتساب</h4><p><a href="tel:+212612896460">+212 6 12 89 64 60</a></p></div>
+    <div class="ccard reveal" style="transition-delay:.2s"><span class="ccard-icon">✉️</span><h4>Email</h4><p><a href="mailto:contact@marrabouche.ma">contact@marrabouche.ma</a></p></div>
+  </div>
+  <div class="reveal">
+    <a href="mailto:contact@marrabouche.ma" class="btn-gold lf">Nous Écrire</a>
+    <a href="mailto:contact@marrabouche.ma" class="btn-gold le">Write to Us</a>
+    <a href="mailto:contact@marrabouche.ma" class="btn-gold la">راسلنا</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="flogo">Marrabouche</div>
+  <div class="ftag">✦ L'Art du Fait Main · فن الصنع اليدوي · The Art of Handcraft ✦</div>
+  <div class="flinks">
+    <a href="#about" class="lf">La Marque</a><a href="#about" class="le">About</a><a href="#about" class="la">من نحن</a>
+    <a href="#products" class="lf">Collection</a><a href="#products" class="le">Collection</a><a href="#products" class="la">المجموعة</a>
+    <a href="#custom" class="lf">Sur Mesure</a><a href="#custom" class="le">Custom</a><a href="#custom" class="la">تخصيص</a>
+    <a href="#faq">FAQ</a>
+    <a href="#order" class="lf">Commander</a><a href="#order" class="le">Order</a><a href="#order" class="la">اطلب</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="fsocs">
+    <a href="#" class="fsoc" title="Instagram">📸</a>
+    <a href="#" class="fsoc" title="Facebook">👤</a>
+    <a href="#" class="fsoc" title="TikTok">🎵</a>
+    <a href="https://wa.me/212612896460" class="fsoc" title="WhatsApp">💬</a>
+  </div>
+  <div class="fcopy">© 2025 Marrabouche SARL · RC : MRK 12345 · Marrakech, Maroc</div>
+</footer>
+
+<script>
+function setLang(lang){
+  document.body.setAttribute('data-lang',lang);
+  const labels={fr:'Français',en:'English',ar:'العربية'};
+  document.querySelectorAll('.lang-btn').forEach(b=>{
+    b.classList.toggle('active', b.textContent.trim()===labels[lang]);
+  });
+  document.documentElement.setAttribute('dir', lang==='ar'?'rtl':'ltr');
+}
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');});},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+window.addEventListener('scroll',()=>document.getElementById('mnav').classList.toggle('scrolled',scrollY>50));
+function toggleFaq(btn){
+  const item=btn.parentElement;
+  const was=item.classList.contains('open');
+  document.querySelectorAll('.fitem').forEach(i=>i.classList.remove('open'));
+  if(!was)item.classList.add('open');
+}
+document.querySelectorAll('.cpill').forEach(p=>p.addEventListener('click',()=>p.classList.toggle('active')));
+function submitOrder(btn){
+  btn.disabled=true;btn.style.opacity='.5';
+  setTimeout(()=>{document.getElementById('fsuccess').style.display='block';btn.style.display='none';},500);
+}
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}});
+});
+</script>
+</body>
+</html>
